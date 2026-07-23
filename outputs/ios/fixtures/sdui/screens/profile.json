@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 1,
+  "id": "profile",
+  "route": "profile",
+  "background": "color.surfaceMuted",
+  "contentPadding": "spacing.md",
+  "sections": [
+    {
+      "id": "profile-stub",
+      "components": [
+        {
+          "type": "emptyState",
+          "icon": "icon-inbox",
+          "heading": "Profile",
+          "text": "Profile is coming soon."
+        }
+      ]
+    }
+  ]
+}

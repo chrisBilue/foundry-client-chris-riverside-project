@@ -1,0 +1,40 @@
+{
+  "schemaVersion": 1,
+  "name": "foundry-client-chris-riverside",
+  "core": "0.1.0",
+  "moulds": {
+    "ios-sdui": "0.1.1",
+    "android-sdui": "0.1.1"
+  },
+  "skills": {
+    "core": [
+      "spec",
+      "build",
+      "backprop",
+      "check",
+      "verify-coverage",
+      "caveman"
+    ],
+    "ios-sdui": [
+      "build-screen",
+      "add-component"
+    ],
+    "android-sdui": [
+      "android-port-master",
+      "discover-shell",
+      "discover-assets",
+      "discover-visual",
+      "discover-behaviour",
+      "define-sdui-contract",
+      "scaffold-android-project",
+      "generate-core-engine",
+      "generate-design-system",
+      "place-assets",
+      "generate-common-components",
+      "generate-feature",
+      "test-android",
+      "verify-android-build",
+      "fix-ui-parity"
+    ]
+  }
+}

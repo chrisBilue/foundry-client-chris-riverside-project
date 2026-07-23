@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "resolved": {
+    "core": {
+      "repo": "foundry-core",
+      "url": "git@github.com:Bilue/foundry-core",
+      "version": "0.1.0",
+      "commit": "e50f135501364404853fb98698fe6382e9f03881"
+    },
+    "ios-sdui": {
+      "repo": "foundry-mould-ios-sdui",
+      "url": "git@github.com:Bilue/foundry-mould-ios-sdui",
+      "version": "0.1.1",
+      "commit": "24489edb6ffa825094803380717ddaef427d63c0"
+    },
+    "android-sdui": {
+      "repo": "foundry-mould-android-sdui",
+      "url": "git@github.com:Bilue/foundry-mould-android-sdui",
+      "version": "0.1.1",
+      "commit": "18dd3b2bb6a782845e668dd1691eff06f9e63370"
+    }
+  }
+}

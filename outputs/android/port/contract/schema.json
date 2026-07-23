@@ -1,0 +1,215 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://riverside.clinic/sdui/schema.json",
+  "title": "Riverside Family Health SDUI Screen v1",
+  "$ref": "#/$defs/Screen",
+  "$defs": {
+    "ColorToken": { "type": "string" },
+    "SpacingToken": { "type": ["string", "null"] },
+    "Action": {
+      "type": "object",
+      "required": ["type"],
+      "oneOf": [
+        {
+          "properties": { "type": { "const": "navigate" }, "route": { "type": "string" } },
+          "required": ["type", "route"]
+        },
+        {
+          "properties": { "type": { "const": "refresh" } },
+          "required": ["type"]
+        },
+        {
+          "properties": { "type": { "const": "noop" } },
+          "required": ["type"]
+        }
+      ]
+    },
+    "Component": {
+      "type": "object",
+      "required": ["type"],
+      "oneOf": [
+        {
+          "properties": {
+            "type": { "const": "text" },
+            "value": { "type": "string" },
+            "style": { "type": "string" },
+            "color": { "$ref": "#/$defs/ColorToken" },
+            "maxLines": { "type": ["integer", "null"] }
+          },
+          "required": ["type", "value"]
+        },
+        {
+          "properties": {
+            "type": { "const": "heading" },
+            "value": { "type": "string" },
+            "style": { "type": "string" },
+            "color": { "$ref": "#/$defs/ColorToken" }
+          },
+          "required": ["type", "value"]
+        },
+        {
+          "properties": {
+            "type": { "const": "icon" },
+            "asset": { "type": "string" },
+            "tint": { "type": ["string", "null"] },
+            "size": { "type": "string" }
+          },
+          "required": ["type", "asset"]
+        },
+        {
+          "properties": {
+            "type": { "const": "avatar" },
+            "initials": { "type": ["string", "null"] },
+            "imageAsset": { "type": ["string", "null"] },
+            "background": { "$ref": "#/$defs/ColorToken" },
+            "size": { "type": "string" }
+          },
+          "required": ["type"]
+        },
+        {
+          "properties": {
+            "type": { "const": "badge" },
+            "label": { "type": "string" },
+            "tone": { "type": "string", "enum": ["success", "warning", "neutral", "danger"] }
+          },
+          "required": ["type", "label"]
+        },
+        {
+          "properties": {
+            "type": { "const": "spacer" },
+            "size": { "type": "string" }
+          },
+          "required": ["type"]
+        },
+        {
+          "properties": {
+            "type": { "const": "divider" },
+            "color": { "$ref": "#/$defs/ColorToken" }
+          },
+          "required": ["type"]
+        },
+        {
+          "properties": {
+            "type": { "const": "verticalStack" },
+            "children": { "type": "array", "items": { "$ref": "#/$defs/Component" } },
+            "spacing": { "$ref": "#/$defs/SpacingToken" },
+            "alignment": { "type": "string", "enum": ["start", "center", "end", "stretch"] }
+          },
+          "required": ["type", "children"]
+        },
+        {
+          "properties": {
+            "type": { "const": "horizontalStack" },
+            "children": { "type": "array", "items": { "$ref": "#/$defs/Component" } },
+            "spacing": { "$ref": "#/$defs/SpacingToken" },
+            "alignment": { "type": "string", "enum": ["start", "center", "end", "spaceBetween"] }
+          },
+          "required": ["type", "children"]
+        },
+        {
+          "properties": {
+            "type": { "const": "card" },
+            "children": { "type": "array", "items": { "$ref": "#/$defs/Component" } },
+            "padding": { "type": "string" },
+            "background": { "$ref": "#/$defs/ColorToken" },
+            "corner": { "type": "string" },
+            "elevation": { "type": "string" },
+            "action": { "$ref": "#/$defs/Action" }
+          },
+          "required": ["type", "children"]
+        },
+        {
+          "properties": {
+            "type": { "const": "button" },
+            "label": { "type": "string" },
+            "style": { "type": "string", "enum": ["primary", "secondary", "destructive"] },
+            "action": { "$ref": "#/$defs/Action" },
+            "enabled": { "type": "boolean" }
+          },
+          "required": ["type", "label", "action"]
+        },
+        {
+          "properties": {
+            "type": { "const": "tabGroup" },
+            "tabs": {
+              "type": "array",
+              "minItems": 1,
+              "items": {
+                "type": "object",
+                "required": ["title", "content"],
+                "properties": {
+                  "title": { "type": "string" },
+                  "content": { "type": "array", "items": { "$ref": "#/$defs/Component" } }
+                }
+              }
+            },
+            "selectedIndex": { "type": "integer" },
+            "sticky": { "type": "boolean" }
+          },
+          "required": ["type", "tabs"]
+        },
+        {
+          "properties": {
+            "type": { "const": "chipFilter" },
+            "groups": {
+              "type": "array",
+              "minItems": 1,
+              "items": {
+                "type": "object",
+                "required": ["label", "content"],
+                "properties": {
+                  "label": { "type": "string" },
+                  "content": { "type": "array", "items": { "$ref": "#/$defs/Component" } }
+                }
+              }
+            },
+            "selectedIndex": { "type": "integer" }
+          },
+          "required": ["type", "groups"]
+        },
+        {
+          "properties": {
+            "type": { "const": "emptyState" },
+            "icon": { "type": "string" },
+            "heading": { "type": "string" },
+            "text": { "type": ["string", "null"] },
+            "buttonLabel": { "type": ["string", "null"] },
+            "buttonAction": { "$ref": "#/$defs/Action" }
+          },
+          "required": ["type", "icon", "heading"]
+        }
+      ]
+    },
+    "Header": {
+      "type": "object",
+      "required": ["pinned", "components"],
+      "properties": {
+        "components": { "type": "array", "items": { "$ref": "#/$defs/Component" } },
+        "pinned": { "type": "boolean" }
+      }
+    },
+    "Section": {
+      "type": "object",
+      "required": ["id", "components"],
+      "properties": {
+        "id": { "type": "string" },
+        "spacing": { "$ref": "#/$defs/SpacingToken" },
+        "components": { "type": "array", "items": { "$ref": "#/$defs/Component" } }
+      }
+    },
+    "Screen": {
+      "type": "object",
+      "required": ["schemaVersion", "id", "route", "background", "contentPadding", "sections"],
+      "properties": {
+        "schemaVersion": { "type": "integer", "const": 1 },
+        "id": { "type": "string" },
+        "route": { "type": "string" },
+        "title": { "type": ["string", "null"] },
+        "header": { "$ref": "#/$defs/Header" },
+        "background": { "$ref": "#/$defs/ColorToken" },
+        "contentPadding": { "$ref": "#/$defs/SpacingToken" },
+        "sections": { "type": "array", "items": { "$ref": "#/$defs/Section" } }
+      }
+    }
+  }
+}

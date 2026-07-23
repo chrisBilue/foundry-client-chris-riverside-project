@@ -1,0 +1,69 @@
+name: RiversideSDUI
+options:
+  bundleIdPrefix: com.riverside.clinic
+  deploymentTarget:
+    iOS: "17.0"
+  createIntermediateGroups: true
+
+packages:
+  SDUIEngine:
+    path: Packages/SDUIEngine
+  DesignSystem:
+    path: Packages/DesignSystem
+  SDUIComponents:
+    path: Packages/SDUIComponents
+  ScreenTransport:
+    path: Packages/ScreenTransport
+
+targets:
+  RiversideSDUI:
+    type: application
+    platform: iOS
+    sources:
+      - path: App/RiversideSDUI/Sources
+      - path: fixtures/sdui
+        buildPhase: resources
+        type: folder
+    dependencies:
+      - package: SDUIEngine
+      - package: DesignSystem
+      - package: SDUIComponents
+      - package: ScreenTransport
+    settings:
+      base:
+        GENERATE_INFOPLIST_FILE: YES
+        PRODUCT_BUNDLE_IDENTIFIER: com.riverside.clinic.sdui
+        SWIFT_VERSION: "6.0"
+        SWIFT_STRICT_CONCURRENCY: complete
+        MARKETING_VERSION: "1.0"
+        CURRENT_PROJECT_VERSION: "1"
+        INFOPLIST_KEY_UILaunchScreen_Generation: "YES"
+        INFOPLIST_KEY_CFBundleDisplayName: "Riverside"
+
+  RiversideSDUITests:
+    type: bundle.unit-test
+    platform: iOS
+    sources:
+      - path: App/RiversideSDUITests
+      - path: fixtures/sdui
+        buildPhase: resources
+        type: folder
+    dependencies:
+      - target: RiversideSDUI
+      - package: SDUIEngine
+    settings:
+      base:
+        GENERATE_INFOPLIST_FILE: YES
+        SWIFT_VERSION: "6.0"
+
+schemes:
+  RiversideSDUI:
+    build:
+      targets:
+        RiversideSDUI: all
+        RiversideSDUITests: [test]
+    test:
+      targets:
+        - RiversideSDUITests
+    run:
+      config: Debug

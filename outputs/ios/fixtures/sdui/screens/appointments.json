@@ -1,0 +1,302 @@
+{
+  "schemaVersion": 1,
+  "id": "appointments",
+  "route": "appointments",
+  "background": "color.surfaceMuted",
+  "contentPadding": "spacing.md",
+  "header": {
+    "pinned": false,
+    "components": [
+      { "type": "text", "value": "Hi, Sarah Whitmore", "style": "type.bodySm", "color": "color.textSecondary" },
+      { "type": "heading", "value": "Upcoming appointments", "style": "type.headingLg", "color": "color.textPrimary" }
+    ]
+  },
+  "sections": [
+    {
+      "id": "appointments-filter",
+      "spacing": "spacing.md",
+      "components": [
+        {
+          "type": "chipFilter",
+          "selectedIndex": 0,
+          "groups": [
+            {
+              "label": "All clinics",
+              "content": [
+                {
+                  "type": "card",
+                  "background": "color.surface",
+                  "corner": "radius.md",
+                  "elevation": "elevation.sm",
+                  "children": [
+                    {
+                      "type": "horizontalStack",
+                      "alignment": "start",
+                      "spacing": "spacing.md",
+                      "children": [
+                        {
+                          "type": "verticalStack",
+                          "alignment": "start",
+                          "spacing": "spacing.xs",
+                          "children": [
+                            { "type": "text", "value": "JUL", "style": "type.labelSm", "color": "color.textSecondary" },
+                            { "type": "heading", "value": "23", "style": "type.headingSm", "color": "color.textPrimary" }
+                          ]
+                        },
+                        {
+                          "type": "verticalStack",
+                          "alignment": "start",
+                          "spacing": "spacing.xs",
+                          "children": [
+                            {
+                              "type": "horizontalStack",
+                              "alignment": "spaceBetween",
+                              "children": [
+                                { "type": "text", "value": "9:20 AM", "style": "type.bodySm", "color": "color.textPrimary" },
+                                { "type": "badge", "label": "Confirmed", "tone": "success" }
+                              ]
+                            },
+                            { "type": "heading", "value": "Standard consult", "style": "type.headingSm", "color": "color.textPrimary" },
+                            { "type": "text", "value": "Dr. Amrita Nair · Riverside Central", "style": "type.bodySm", "color": "color.textSecondary" }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "card",
+                  "background": "color.surface",
+                  "corner": "radius.md",
+                  "elevation": "elevation.sm",
+                  "children": [
+                    {
+                      "type": "horizontalStack",
+                      "alignment": "start",
+                      "spacing": "spacing.md",
+                      "children": [
+                        {
+                          "type": "verticalStack",
+                          "alignment": "start",
+                          "spacing": "spacing.xs",
+                          "children": [
+                            { "type": "text", "value": "AUG", "style": "type.labelSm", "color": "color.textSecondary" },
+                            { "type": "heading", "value": "4", "style": "type.headingSm", "color": "color.textPrimary" }
+                          ]
+                        },
+                        {
+                          "type": "verticalStack",
+                          "alignment": "start",
+                          "spacing": "spacing.xs",
+                          "children": [
+                            {
+                              "type": "horizontalStack",
+                              "alignment": "spaceBetween",
+                              "children": [
+                                { "type": "text", "value": "2:40 PM", "style": "type.bodySm", "color": "color.textPrimary" },
+                                { "type": "badge", "label": "Confirmed", "tone": "success" }
+                              ]
+                            },
+                            { "type": "heading", "value": "Care plan review", "style": "type.headingSm", "color": "color.textPrimary" },
+                            { "type": "text", "value": "Dr. Michael Chen · Riverside North", "style": "type.bodySm", "color": "color.textSecondary" }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "card",
+                  "background": "color.surface",
+                  "corner": "radius.md",
+                  "elevation": "elevation.sm",
+                  "children": [
+                    {
+                      "type": "horizontalStack",
+                      "alignment": "start",
+                      "spacing": "spacing.md",
+                      "children": [
+                        {
+                          "type": "verticalStack",
+                          "alignment": "start",
+                          "spacing": "spacing.xs",
+                          "children": [
+                            { "type": "text", "value": "AUG", "style": "type.labelSm", "color": "color.textSecondary" },
+                            { "type": "heading", "value": "14", "style": "type.headingSm", "color": "color.textPrimary" }
+                          ]
+                        },
+                        {
+                          "type": "verticalStack",
+                          "alignment": "start",
+                          "spacing": "spacing.xs",
+                          "children": [
+                            {
+                              "type": "horizontalStack",
+                              "alignment": "spaceBetween",
+                              "children": [
+                                { "type": "text", "value": "11:00 AM", "style": "type.bodySm", "color": "color.textPrimary" },
+                                { "type": "badge", "label": "Confirmed", "tone": "success" }
+                              ]
+                            },
+                            { "type": "heading", "value": "Vaccination", "style": "type.headingSm", "color": "color.textPrimary" },
+                            { "type": "text", "value": "Dr. Amrita Nair · Riverside Central", "style": "type.bodySm", "color": "color.textSecondary" }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "Central",
+              "content": [
+                {
+                  "type": "card",
+                  "background": "color.surface",
+                  "corner": "radius.md",
+                  "elevation": "elevation.sm",
+                  "children": [
+                    {
+                      "type": "horizontalStack",
+                      "alignment": "start",
+                      "spacing": "spacing.md",
+                      "children": [
+                        {
+                          "type": "verticalStack",
+                          "alignment": "start",
+                          "spacing": "spacing.xs",
+                          "children": [
+                            { "type": "text", "value": "JUL", "style": "type.labelSm", "color": "color.textSecondary" },
+                            { "type": "heading", "value": "23", "style": "type.headingSm", "color": "color.textPrimary" }
+                          ]
+                        },
+                        {
+                          "type": "verticalStack",
+                          "alignment": "start",
+                          "spacing": "spacing.xs",
+                          "children": [
+                            {
+                              "type": "horizontalStack",
+                              "alignment": "spaceBetween",
+                              "children": [
+                                { "type": "text", "value": "9:20 AM", "style": "type.bodySm", "color": "color.textPrimary" },
+                                { "type": "badge", "label": "Confirmed", "tone": "success" }
+                              ]
+                            },
+                            { "type": "heading", "value": "Standard consult", "style": "type.headingSm", "color": "color.textPrimary" },
+                            { "type": "text", "value": "Dr. Amrita Nair · Riverside Central", "style": "type.bodySm", "color": "color.textSecondary" }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "card",
+                  "background": "color.surface",
+                  "corner": "radius.md",
+                  "elevation": "elevation.sm",
+                  "children": [
+                    {
+                      "type": "horizontalStack",
+                      "alignment": "start",
+                      "spacing": "spacing.md",
+                      "children": [
+                        {
+                          "type": "verticalStack",
+                          "alignment": "start",
+                          "spacing": "spacing.xs",
+                          "children": [
+                            { "type": "text", "value": "AUG", "style": "type.labelSm", "color": "color.textSecondary" },
+                            { "type": "heading", "value": "14", "style": "type.headingSm", "color": "color.textPrimary" }
+                          ]
+                        },
+                        {
+                          "type": "verticalStack",
+                          "alignment": "start",
+                          "spacing": "spacing.xs",
+                          "children": [
+                            {
+                              "type": "horizontalStack",
+                              "alignment": "spaceBetween",
+                              "children": [
+                                { "type": "text", "value": "11:00 AM", "style": "type.bodySm", "color": "color.textPrimary" },
+                                { "type": "badge", "label": "Confirmed", "tone": "success" }
+                              ]
+                            },
+                            { "type": "heading", "value": "Vaccination", "style": "type.headingSm", "color": "color.textPrimary" },
+                            { "type": "text", "value": "Dr. Amrita Nair · Riverside Central", "style": "type.bodySm", "color": "color.textSecondary" }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "North",
+              "content": [
+                {
+                  "type": "card",
+                  "background": "color.surface",
+                  "corner": "radius.md",
+                  "elevation": "elevation.sm",
+                  "children": [
+                    {
+                      "type": "horizontalStack",
+                      "alignment": "start",
+                      "spacing": "spacing.md",
+                      "children": [
+                        {
+                          "type": "verticalStack",
+                          "alignment": "start",
+                          "spacing": "spacing.xs",
+                          "children": [
+                            { "type": "text", "value": "AUG", "style": "type.labelSm", "color": "color.textSecondary" },
+                            { "type": "heading", "value": "4", "style": "type.headingSm", "color": "color.textPrimary" }
+                          ]
+                        },
+                        {
+                          "type": "verticalStack",
+                          "alignment": "start",
+                          "spacing": "spacing.xs",
+                          "children": [
+                            {
+                              "type": "horizontalStack",
+                              "alignment": "spaceBetween",
+                              "children": [
+                                { "type": "text", "value": "2:40 PM", "style": "type.bodySm", "color": "color.textPrimary" },
+                                { "type": "badge", "label": "Confirmed", "tone": "success" }
+                              ]
+                            },
+                            { "type": "heading", "value": "Care plan review", "style": "type.headingSm", "color": "color.textPrimary" },
+                            { "type": "text", "value": "Dr. Michael Chen · Riverside North", "style": "type.bodySm", "color": "color.textSecondary" }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "East",
+              "content": [
+                {
+                  "type": "emptyState",
+                  "icon": "icon-inbox",
+                  "heading": "No upcoming appointments",
+                  "text": "You don't have any upcoming appointments at Riverside East.",
+                  "buttonLabel": "Book an appointment",
+                  "buttonAction": { "type": "navigate", "route": "book" }
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

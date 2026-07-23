@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 1,
+  "id": "messages",
+  "route": "messages",
+  "background": "color.surfaceMuted",
+  "contentPadding": "spacing.md",
+  "sections": [
+    {
+      "id": "messages-stub",
+      "components": [
+        {
+          "type": "emptyState",
+          "icon": "icon-inbox",
+          "heading": "Messages",
+          "text": "Messages is coming soon."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "schemaVersion": 1,
+  "assets": [
+    { "logicalName": "icon-calendar", "resId": "ic_calendar", "kind": "icon", "tintable": true, "tintToken": "color.textSecondary", "usedBy": ["Appointments"] },
+    { "logicalName": "icon-clock", "resId": "ic_clock", "kind": "icon", "tintable": true, "tintToken": "color.textSecondary", "usedBy": ["Appointments"] },
+    { "logicalName": "icon-location", "resId": "ic_location", "kind": "icon", "tintable": true, "tintToken": "color.textSecondary", "usedBy": ["Appointments"] },
+    { "logicalName": "icon-add", "resId": "ic_add", "kind": "icon", "tintable": true, "tintToken": "color.onPrimary", "usedBy": ["Appointments"] },
+    { "logicalName": "icon-tab-appointments", "resId": "ic_tab_appointments", "kind": "icon", "tintable": true, "tintToken": "color.primary|color.textSecondary", "usedBy": ["Shell"] },
+    { "logicalName": "icon-tab-book", "resId": "ic_tab_book", "kind": "icon", "tintable": true, "tintToken": "color.primary|color.textSecondary", "usedBy": ["Shell"] },
+    { "logicalName": "icon-tab-messages", "resId": "ic_tab_messages", "kind": "icon", "tintable": true, "tintToken": "color.primary|color.textSecondary", "usedBy": ["Shell"] },
+    { "logicalName": "icon-tab-profile", "resId": "ic_tab_profile", "kind": "icon", "tintable": true, "tintToken": "color.primary|color.textSecondary", "usedBy": ["Shell"] },
+    { "logicalName": "icon-inbox", "resId": "ic_inbox", "kind": "icon", "tintable": true, "tintToken": "color.textSecondary", "usedBy": ["Book", "Messages", "Profile"] }
+  ]
+}

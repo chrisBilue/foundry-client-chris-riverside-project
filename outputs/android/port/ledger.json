@@ -1,0 +1,44 @@
+{
+  "schemaVersion": 1,
+  "outputDir": "project/outputs/android",
+  "scope": { "features": ["Appointments", "Book", "Messages", "Profile"] },
+  "steps": {
+    "discover-shell": {
+      "status": "done",
+      "artifact": "Requirements/Shell/visual-spec.md",
+      "notes": "Originally self-authored from requirements.md (no baseline). Tab order (Appointments, Book, Messages, Profile) and bottom-nav icon set now independently confirmed against `RFH Test app design.pdf`'s bottom nav — matches; spec file text not rewritten since content was already correct."
+    },
+    "discover-assets": {
+      "status": "done",
+      "artifact": "Requirements/Shell/assets/manifest.md",
+      "notes": "No design-team assets or iOS asset catalog exist. Fresh vector icon set authored for a clinic-booking app."
+    },
+    "discover-visual": {
+      "Appointments": { "status": "done", "artifact": "Requirements/Appointments/visual-spec.md", "notes": "Rebuilt from `RFH Test app design.pdf` once project/inputs/ arrived, superseding the earlier self-authored placeholder — clinic-filter chips (not Upcoming/Past tabs), no telehealth, no header action button." },
+      "Book": { "status": "done", "artifact": "Requirements/Book/visual-spec.md", "notes": "Stub placeholder screen only." },
+      "Messages": { "status": "done", "artifact": "Requirements/Messages/visual-spec.md", "notes": "Stub placeholder screen only." },
+      "Profile": { "status": "done", "artifact": "Requirements/Profile/visual-spec.md", "notes": "Stub placeholder screen only." }
+    },
+    "discover-behaviour": {
+      "Appointments": { "status": "done", "artifact": "Requirements/Appointments/behaviour.md", "notes": "Rebuilt from the functional spec/RFP/workshop notes/interviews once project/inputs/ arrived — no reschedule/cancel/join-call on this screen (undesigned/out-of-scope per functional spec §9 and RFP §3)." },
+      "Book": { "status": "done", "artifact": "Requirements/Book/behaviour.md" },
+      "Messages": { "status": "done", "artifact": "Requirements/Messages/behaviour.md" },
+      "Profile": { "status": "done", "artifact": "Requirements/Profile/behaviour.md" }
+    },
+    "define-sdui-contract": { "status": "done", "artifact": "port/contract/", "notes": "13 component types + neutral fallback; 6 actions; schemaVersion 1." },
+    "scaffold-android-project": { "status": "done", "artifact": "project/outputs/android", "notes": "6 modules + Gradle 8.9 wrapper (jar+scripts fetched from the canonical gradle/gradle v8.9.0 tag, no local Gradle/Java needed to bootstrap). 'Builds empty' NOT verified — no Java/Android SDK on this machine." },
+    "place-assets": { "status": "done", "artifact": "sdui-components/src/main/res/drawable, app/src/main/res/drawable", "notes": "9 hand-authored vector drawables (no design-team/iOS source to convert); tint applied at render time via Compose Icon(tint=...)." },
+    "generate-core-engine": { "status": "done", "artifact": "sdui-schema, sdui-transport, sdui-engine", "notes": "Sealed Component/Action decoded via JsonContentPolymorphicSerializer; unknown type/action falls back to Unknown/Noop, never throws." },
+    "generate-design-system": { "status": "done", "artifact": "design-system", "notes": "Light/dark token sets, RiversideTheme wraps MaterialTheme, RiversideTokens resolves fixture token strings with safe fallbacks." },
+    "generate-common-components": { "status": "done", "artifact": "sdui-components", "notes": "13 renderers + Unknown fallback via a compiler-exhaustive `when` over the sealed Component hierarchy (registry set == catalogue set enforced by the type system, not a runtime map)." },
+    "generate-feature": {
+      "Appointments": { "status": "done", "fixture": "app/src/main/assets/sdui/screens/appointments.json", "notes": "Non-pinned header (\"Hi, Sarah Whitmore\" / \"Upcoming appointments\") + chipFilter (\"All clinics\"/\"Central\"/\"North\"/\"East\") with appointment cards per group; East is an empty-state group (\"Book an appointment\" → navigate:book). No telehealth, no reschedule/cancel actions — matches the rebuilt visual-spec.md/behaviour.md. Supersedes the earlier tabGroup(Upcoming/Past)-with-telehealth description, which was stale from before the real design PDF arrived." },
+      "Book": { "status": "done", "fixture": "app/src/main/assets/sdui/screens/book.json", "notes": "Stub emptyState, out of scope per requirements.md." },
+      "Messages": { "status": "done", "fixture": "app/src/main/assets/sdui/screens/messages.json", "notes": "Stub emptyState." },
+      "Profile": { "status": "done", "fixture": "app/src/main/assets/sdui/screens/profile.json", "notes": "Stub emptyState." }
+    },
+    "test-android": { "status": "done", "notes": "sdui-schema + sdui-transport unit tests (decode/corpus, unknown-type-skip, mock service): 12/12 pass. app's FixtureCorpusTest (needs the Android SDK to compile :app) now EXECUTED with the SDK installed: 3/3 pass (`./gradlew :app:testDebugUnitTest`). No instrumented/Compose-render tests authored — would need a device/emulator; still a residual gap, not a regression." },
+    "verify-android-build": { "status": "done", "notes": "Android SDK + JDK 17 now present on this machine. `./gradlew assembleDebug` initially FAILED: :app:compileDebugKotlin had 3 unresolved references (Action.Reschedule/CancelAppointment/JoinCall) in RiversideApp.kt's dispatcher — dead code left over from before the Appointments contract was rebuilt to drop telehealth/reschedule/cancel (those Action subtypes no longer exist in sdui-schema's Action sealed interface, which now only has Navigate/Refresh/Noop). Fixed by deleting the 3 stale `when` branches and their now-unused scope/launch plumbing. Re-ran: `./gradlew assembleDebug` → BUILD SUCCESSFUL (135 actionable tasks); `:app:testDebugUnitTest` → 3/3 pass; `:sdui-schema:test :sdui-transport:test` → 8/8 actionable, all pass. Hard gate is green." }
+  },
+  "_readme": "Adapted for a from-scratch build with no iOS baseline. discover-* steps replaced by self-authored specs per CONTEXT.md's adaptation notice."
+}

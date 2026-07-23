@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 1,
+  "id": "book",
+  "route": "book",
+  "background": "color.surfaceMuted",
+  "contentPadding": "spacing.md",
+  "sections": [
+    {
+      "id": "book-stub",
+      "components": [
+        {
+          "type": "emptyState",
+          "icon": "icon-inbox",
+          "heading": "Book",
+          "text": "Book is coming soon."
+        }
+      ]
+    }
+  ]
+}

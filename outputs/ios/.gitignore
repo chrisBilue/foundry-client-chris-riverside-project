@@ -1,0 +1,11 @@
+.build/
+.swiftpm/
+DerivedData/
+# xcodegen-generated — project.yml is the checked-in source of truth (run `xcodegen generate`)
+*.xcodeproj/
+*.xcodeproj/xcuserdata/
+*.xcodeproj/project.xcworkspace/xcuserdata/
+xcuserdata/
+.DS_Store
+*.hmap
+*.ipa

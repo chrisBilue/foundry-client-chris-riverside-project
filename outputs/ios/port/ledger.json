@@ -1,0 +1,57 @@
+{
+  "schemaVersion": 1,
+  "outputDir": "project/outputs/ios",
+  "scope": { "features": ["Appointments", "Book", "Messages", "Profile"] },
+  "steps": {
+    "adopt-shared-contract": {
+      "status": "done",
+      "artifact": "docs/sdui.schema.json, docs/CATALOGUE.md, port/contract/assets-map.json, fixtures/screens/*.json",
+      "notes": "Reused the Android build's already-discovery-grounded contract and fixtures verbatim rather than re-deriving them — SDUI's whole point is one payload, both clients. See CONTEXT.md's adoption table."
+    },
+    "scaffold-ios-project": {
+      "status": "done",
+      "artifact": "Packages/{SDUIEngine,DesignSystem,SDUIComponents,ScreenTransport}, App/RiversideSDUI, project.yml, RiversideSDUI.xcodeproj",
+      "notes": "No scaffold-ios-project skill is wired for this mould (build-screen/add-component assume a scaffold already exists); bootstrapped directly from the mould's blueprints/architecture.md. xcodegen installed (Homebrew) and `xcodegen generate` run successfully — RiversideSDUI.xcodeproj now exists on disk. `xcodebuild` itself still requires full Xcode.app (not installed, only Command Line Tools), so the project has not been opened/compiled yet."
+    },
+    "generate-core-engine": {
+      "status": "done",
+      "artifact": "Packages/SDUIEngine",
+      "notes": "Component/Action enums decoded via custom Decodable, one case per catalogue type + .unknown fallback. Required fields fail fast (DecodingError) on missing; unrecognised `type` never throws. 12/12 unit tests pass (swift test)."
+    },
+    "generate-design-system": {
+      "status": "done",
+      "artifact": "Packages/DesignSystem",
+      "notes": "Light/dark colour tokens ported hex-for-hex from Android's RiversideColors.kt; RiversideTheme installs the active set via SwiftUI Environment and follows system dark mode; RiversideAssets maps logical asset names to SF Symbols (no vector art exists to port on either platform)."
+    },
+    "generate-common-components": {
+      "status": "done",
+      "artifact": "Packages/SDUIComponents",
+      "notes": "14 renderers + .unknown fallback via a compiler-exhaustive `switch` over the Component enum (a missing arm is a build error, same totality guarantee as Android's sealed `when`). `swift build` compiles clean; no test target (SwiftUI render-layer tests need a simulator — same gap as Android's Compose layer)."
+    },
+    "generate-transport": {
+      "status": "done",
+      "artifact": "Packages/ScreenTransport",
+      "notes": "ScreenService protocol; MockScreenService (bundled fixture reader, default); RemoteScreenService (URLSession, unbound — no server yet). 2/2 unit tests pass (swift test)."
+    },
+    "generate-feature": {
+      "Appointments": { "status": "done", "fixture": "fixtures/screens/appointments.json", "notes": "Byte-identical copy of the Android fixture — non-pinned two-line header, chipFilter (All clinics/Central/North/East) with appointment cards per group, East as an empty-state group. No telehealth, no reschedule/cancel." },
+      "Book": { "status": "done", "fixture": "fixtures/screens/book.json", "notes": "Byte-identical copy of the Android stub emptyState fixture." },
+      "Messages": { "status": "done", "fixture": "fixtures/screens/messages.json", "notes": "Byte-identical copy of the Android stub emptyState fixture." },
+      "Profile": { "status": "done", "fixture": "fixtures/screens/profile.json", "notes": "Byte-identical copy of the Android stub emptyState fixture." }
+    },
+    "generate-app-shell": {
+      "status": "done",
+      "artifact": "App/RiversideSDUI/Sources/{RiversideSDUIApp,RiversideApp,SduiTabScreen,SduiScreenViewModel,Tabs}.swift",
+      "notes": "4-tab TabView in the confirmed real order (Appointments, Book, Messages, Profile); per-tab @Observable SduiScreenViewModel (loading/content/error); shell dispatcher handles .navigate as a tab switch, .refresh intercepted per-tab, everything else a safe no-op."
+    },
+    "test-ios": {
+      "status": "partial",
+      "notes": "SDUIEngine (12 tests: decode corpus, {} paths, avatar/emptyState fail-fast validation, unknown type/action sink, removed-action-type sink) + ScreenTransport (2 tests: mock service success/failure) EXECUTED via `swift test` — 14/14 pass. App/RiversideSDUITests/FixtureCorpusTests.swift is written (mirrors Android's FixtureCorpusTest over the same 4 fixtures) but NOT YET RUN — it's an Xcode app-target test; RiversideSDUI.xcodeproj now exists (xcodegen ran successfully) but `xcodebuild test` itself needs full Xcode.app, not installed here. No SwiftUI snapshot/instrumented tests authored — needs a simulator, same residual gap as Android's Compose layer."
+    },
+    "verify-ios-build": {
+      "status": "partial",
+      "notes": "This machine has Xcode Command Line Tools only, no full Xcode.app. Verified everything possible without it: `swift test --package-path Packages/SDUIEngine` and `--package-path Packages/ScreenTransport` both BUILD SUCCESSFUL + all tests pass (14/14); `swift build --package-path Packages/SDUIComponents` (and transitively DesignSystem) compiles clean. Installed `xcodegen` via Homebrew and ran `xcodegen generate` successfully — `RiversideSDUI.xcodeproj` now exists on disk with both targets/schemes wired. `xcodebuild -list` confirms `xcodebuild` itself requires full Xcode (`xcode-select` points at the Command Line Tools instance) — `xcodebuild test`, the full hard gate per the mould's blueprint build-gates section, has NOT been run. See the final report for the exact command to finish verification once Xcode.app is installed."
+    }
+  },
+  "_readme": "No ios-port-master orchestrator skill exists for this mould (unlike android-sdui) — this ledger was authored and maintained by hand this run, structured to mirror the Android ledger's shape for cross-platform parity tracking."
+}
